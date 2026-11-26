@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion des Produits</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Produits</h1>
+        <div id="userInfo" class="user-info" style="display: none">
+          <span class="user-name">Bonjour, <span id="userName"></span></span>
+          <button id="logoutBtn" class="btn-secondary">Déconnexion</button>
+        </div>
+      </header>
+
+      <section class="form-section">
+        <h2>Ajouter un produit</h2>
+        <form id="productForm">
+          <div class="form-group">
+            <label for="name">Nom</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="on"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="price">Prix</label>
+            <input
+              type="number"
+              id="price"
+              name="price"
+              step="0.01"
+              min="0"
+              autocomplete="on"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="image">Image</label>
+            <input type="file" id="image" name="image" accept="image/*" />
+            <div id="imagePreview" class="image-preview"></div>
+          </div>
+          <button type="submit" class="btn-primary">Ajouter</button>
+        </form>
+        <div id="message" class="message"></div>
+      </section>
+
+      <section class="products-section">
+        <h2>Liste des produits</h2>
+        <div id="productsList" class="products-grid">
+          <p class="loading">Chargement...</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
